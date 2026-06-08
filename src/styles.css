@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(180deg, rgba(248, 244, 236, 0.86), rgba(242, 235, 222, 0.94)),
+    #f8f4ec;
+  color: #2f302c;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+::selection {
+  background: #e3cfae;
+  color: #2f302c;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+a,
+button,
+summary,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nature-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nature-backdrop::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    radial-gradient(circle at 18% 14%, rgba(227, 207, 174, 0.56), transparent 25rem),
+    radial-gradient(circle at 74% 18%, rgba(169, 181, 160, 0.42), transparent 28rem),
+    radial-gradient(circle at 50% 54%, rgba(181, 142, 126, 0.12), transparent 30rem),
+    linear-gradient(180deg, rgba(252, 250, 246, 0.1), rgba(248, 244, 236, 0.78) 62%);
+}
+
+.sun-haze {
+  position: absolute;
+  left: 12%;
+  top: 7rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 247, 226, 0.8), rgba(227, 207, 174, 0.18) 42%, transparent 70%);
+  filter: blur(2px);
+  animation: breatheHaze 9s ease-in-out infinite;
+}
+
+.mountain {
+  position: absolute;
+  right: -8%;
+  top: 4.6rem;
+  width: 72%;
+  height: 31rem;
+  opacity: 0.58;
+  filter: blur(0.2px);
+  clip-path: polygon(0 72%, 13% 50%, 26% 64%, 42% 34%, 58% 58%, 72% 28%, 88% 60%, 100% 42%, 100% 100%, 0 100%);
+}
+
+.mountain-back {
+  background: linear-gradient(180deg, rgba(169, 181, 160, 0.58), rgba(239, 230, 216, 0.1));
+  transform: translateY(1rem) scale(1.05);
+}
+
+.mountain-front {
+  top: 7.4rem;
+  right: -12%;
+  opacity: 0.42;
+  background: linear-gradient(180deg, rgba(181, 142, 126, 0.42), rgba(248, 244, 236, 0));
+  clip-path: polygon(0 78%, 12% 57%, 25% 70%, 40% 45%, 55% 66%, 70% 40%, 86% 70%, 100% 54%, 100% 100%, 0 100%);
+}
+
+.mist-band {
+  position: absolute;
+  left: -10%;
+  top: 20rem;
+  width: 120%;
+  height: 13rem;
+  background:
+    linear-gradient(90deg, transparent, rgba(252, 250, 246, 0.58), transparent),
+    repeating-linear-gradient(0deg, rgba(169, 181, 160, 0.12) 0 1px, transparent 1px 18px);
+  filter: blur(14px);
+  animation: driftMist 14s ease-in-out infinite;
+}
+
+.map-visual {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid #efe6d8;
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(169, 181, 160, 0.32), transparent 14rem),
+    radial-gradient(circle at 24% 70%, rgba(227, 207, 174, 0.38), transparent 13rem),
+    linear-gradient(145deg, rgba(252, 250, 246, 0.96), rgba(239, 230, 216, 0.55)),
+    repeating-linear-gradient(90deg, rgba(47, 48, 44, 0.035) 0 1px, transparent 1px 56px);
+  box-shadow: 0 24px 70px rgba(67, 56, 43, 0.08);
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.map-panel {
+  position: absolute;
+  width: min(74%, 280px);
+  border: 1px solid rgba(239, 230, 216, 0.9);
+  border-radius: 1.25rem;
+  background: rgba(252, 250, 246, 0.86);
+  padding: 1rem;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 46px rgba(67, 56, 43, 0.08);
+  transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+  will-change: transform;
+  animation: floatPanel 7s ease-in-out infinite;
+}
+
+.map-panel:hover {
+  border-color: rgba(181, 142, 126, 0.45);
+  box-shadow: 0 24px 60px rgba(67, 56, 43, 0.14);
+}
+
+.energy-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(181, 142, 126, 0.22);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  animation: rotateOrbit 18s linear infinite;
+}
+
+.energy-orbit::before {
+  position: absolute;
+  right: 10%;
+  top: 14%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(181, 142, 126, 0.58);
+  box-shadow: 0 0 28px rgba(181, 142, 126, 0.52);
+  content: "";
+}
+
+.energy-orbit-one {
+  width: 19rem;
+  height: 8rem;
+}
+
+.energy-orbit-two {
+  width: 14rem;
+  height: 18rem;
+  border-color: rgba(169, 181, 160, 0.24);
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+.map-panel span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #b58e7e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.map-panel strong {
+  color: #2f302c;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.map-panel-one {
+  left: 1.25rem;
+  top: 1.25rem;
+}
+
+.map-panel-two {
+  right: 1.25rem;
+  top: 6.7rem;
+  animation-delay: -1.8s;
+}
+
+.map-panel-three {
+  left: 2.25rem;
+  bottom: 1.25rem;
+  animation-delay: -3.4s;
+}
+
+.map-line {
+  position: absolute;
+  left: 32%;
+  top: 5.6rem;
+  width: 42%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(181, 142, 126, 0.68), transparent);
+  transform: rotate(14deg);
+}
+
+.map-line-soft {
+  left: 30%;
+  top: 10.9rem;
+  width: 40%;
+  transform: rotate(-17deg);
+  opacity: 0.7;
+}
+
+.scan-light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 0%, transparent 42%, rgba(255, 255, 255, 0.48) 50%, transparent 58%, transparent 100%);
+  transform: translateX(-120%);
+  animation: scanLight 5.8s ease-in-out infinite;
+}
+
+@keyframes floatPanel {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  }
+
+  50% {
+    transform: translateY(-7px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  }
+}
+
+@keyframes scanLight {
+  0%,
+  42% {
+    transform: translateX(-120%);
+  }
+
+  78%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes rotateOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes breatheHaze {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes driftMist {
+  0%,
+  100% {
+    transform: translateX(-2%);
+  }
+
+  50% {
+    transform: translateX(3%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-panel,
+  .energy-orbit,
+  .scan-light,
+  .sun-haze,
+  .mist-band {
+    animation: none;
+  }
+}
